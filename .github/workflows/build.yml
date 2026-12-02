@@ -1,0 +1,39 @@
+﻿name: Build VPKs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: vitasdk/vitasdk:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install zip
+        run: |
+          apk add --no-cache zip || (apt-get update && apt-get install -y zip) || true
+
+      - name: Build SMAS
+        run: |
+          cd apps/smas
+          make -j4
+
+      - name: Build Yoshi Island
+        run: |
+          cd apps/yoshiisland
+          make -j4
+
+      - name: Collect VPKs
+        run: |
+          mkdir -p dist
+          find . -name '*.vpk' -not -path './dist/*' -exec cp {} dist/ \;
+          ls -la dist/
+
+      - name: Upload VPKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: vpk-builds
+          path: dist/*.vpk
