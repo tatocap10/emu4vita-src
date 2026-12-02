@@ -3,3 +3,5 @@ build
 releases
 nightlys
 cores/*
+!cores/chimerasnes/
+!cores/chimerasnes/**
