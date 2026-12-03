@@ -175,7 +175,7 @@ static void hotkeyOptionUpdateCallback(CheckBoxOptionMenu *option)
 
 static void resetHotkeyConfigCallback()
 {
-    ResetHotkeyConfig(setting_config_type);
+    ResetHotkeyConfig();
     hotkey_option_changed = 1;
     Setting_UpdateKeyMapperMenu(INDEX_MENU_HOTKEY);
 }
