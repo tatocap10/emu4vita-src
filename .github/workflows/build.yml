@@ -26,6 +26,13 @@ jobs:
           sudo tar -xjf /tmp/vitasdk.tar.bz2 -C /opt/vitasdk --strip-components=1
           echo "/opt/vitasdk/bin" >> "$GITHUB_PATH"
 
+      - name: Install VitaSDK packages
+        run: |
+          export VITASDK=/opt/vitasdk
+          export PATH="$VITASDK/bin:$PATH"
+          vdpm install speexdsp || true
+          vdpm install libspeexdsp || true
+
       - name: Build SMAS
         run: |
           export VITASDK=/opt/vitasdk
