@@ -12,6 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Configure git safe directory
+        run: git config --global --add safe.directory '*'
+
       - name: Install zip
         run: |
           apk add --no-cache zip || (apt-get update && apt-get install -y zip) || true

@@ -8,7 +8,7 @@ CORE_FILE_NAME   := chimerasnes
 SFO_TITLE_NAME   := Yoshi's Island
 SFO_TITLE_ID     := YOSHVITA1
 
-CORE_SOFTWARE    := Nintendo\ -\ SNES\ /\ SFC
+CORE_SOFTWARE    := Nintendo - SNES / SFC
 
 MAKEFILE_PATH      := $(abspath $(lastword $(MAKEFILE_LIST)))
 MAKEFILE_DIR       := $(dir $(MAKEFILE_PATH))
@@ -28,4 +28,4 @@ CORE_DEFINES := \
 	-DSFC_BUILD
 
 include $(SOURCE_DIR)/Makefile.common
-CFLAGS += -DAUTO_BOOT_ROM_PATH="\"ux0:roms/Super Mario World 2 - Yoshi's Island (U) (V1.1).smc\""
+CFLAGS += -DAUTO_BOOT_ROM_PATH=\"$(call shell_escape,ux0:roms/Super Mario World 2 - Yoshi's Island (U) (V1.1).smc)\"
