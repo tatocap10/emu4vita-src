@@ -223,7 +223,7 @@ $(SFO_PATH):
 
 $(EBOOT_PATH): $(BUILD_DIR)/$(TARGET).velf
 	@mkdir -p $(dir $@)
-	vita-make-fself -c -a 0x2800000000000001 $< $@
+	vita-make-fself -a 0x2800000000000001 $< $@
 
 $(BUILD_DIR)/$(TARGET).velf: $(BUILD_DIR)/$(TARGET).elf
 	$(STRIP) -g $<
