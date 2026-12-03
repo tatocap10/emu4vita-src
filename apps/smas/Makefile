@@ -28,4 +28,4 @@ CORE_DEFINES := \
 	-DSFC_BUILD
 
 include $(SOURCE_DIR)/Makefile.common
-CFLAGS += -DAUTO_BOOT_ROM_PATH=\"$(call shell_escape,ux0:roms/Super Mario All-Stars + Super Mario World (USA).sfc)\"
+CFLAGS += -DAUTO_BOOT_ROM_PATH='"$(call shell_escape,ux0:roms/Super Mario All-Stars + Super Mario World (USA).sfc)"'
