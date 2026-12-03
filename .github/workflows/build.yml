@@ -28,10 +28,11 @@ jobs:
 
       - name: Install VitaSDK packages
         run: |
+          set -euo pipefail
           export VITASDK=/opt/vitasdk
           export PATH="$VITASDK/bin:$PATH"
-          vdpm install speexdsp || true
-          vdpm install libspeexdsp || true
+          curl -L -o /tmp/speexdsp.tar.xz https://github.com/vitasdk/packages/releases/download/master/speexdsp.tar.xz
+          sudo tar -xJf /tmp/speexdsp.tar.xz -C "$VITASDK/arm-vita-eabi" --strip-components=1
 
       - name: Build SMAS
         run: |
