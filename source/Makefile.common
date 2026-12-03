@@ -193,7 +193,9 @@ STRIP   := $(PREFIX)-strip
 NM      := $(PREFIX)-nm
 LD      := $(CXX)
 
-all: clean_files create_dirs build-deps build-core build-app
+.PHONY: all clean_files create_dirs build-deps build-core build-self build-app clean-deps clean-core clean-app clean clean-all
+
+all: clean_files create_dirs build-app
 
 clean_files:
 	@rm -rf $(TARGET_PATH) $(EBOOT_PATH) $(SFO_PATH) $(BUILD_DIR)/$(TARGET).velf $(BUILD_DIR)/$(TARGET).elf
@@ -201,13 +203,11 @@ clean_files:
 create_dirs:
 	@mkdir -p $(BUILD_DIR)
 
-build-deps:
-	cd $(SOURCE_DIR) && make -f Makefile.deps
+build-deps: $(SOURCE_DIR)/deps/lib/libretro_comm.a
 
-build-core:
-	cd $(CORE_MAKEFILE_DIR) && make -f $(CORE_MAKEFILE_NAME) $(CORE_ARGS)
+build-core: $(CORE_MAKEFILE_DIR)/$(CORE_FILE_NAME)_libretro_vita.a
 
-build-self: clean_files create_dirs build-deps build-core $(EBOOT_PATH)
+build-self: clean_files create_dirs $(EBOOT_PATH)
 
 build-app: $(EBOOT_PATH) $(SFO_PATH)
 	@rm -rf $(TARGET_PATH)
@@ -229,9 +229,15 @@ $(BUILD_DIR)/$(TARGET).velf: $(BUILD_DIR)/$(TARGET).elf
 	$(STRIP) -g $<
 	vita-elf-create $< $@
 
-$(BUILD_DIR)/$(TARGET).elf: $(OBJS)
+$(SOURCE_DIR)/deps/lib/libretro_comm.a:
+	cd $(SOURCE_DIR) && $(MAKE) -f Makefile.deps
+
+$(CORE_MAKEFILE_DIR)/$(CORE_FILE_NAME)_libretro_vita.a:
+	cd $(CORE_MAKEFILE_DIR) && $(MAKE) -f $(CORE_MAKEFILE_NAME) $(CORE_ARGS)
+
+$(BUILD_DIR)/$(TARGET).elf: $(OBJS) $(SOURCE_DIR)/deps/lib/libretro_comm.a $(CORE_MAKEFILE_DIR)/$(CORE_FILE_NAME)_libretro_vita.a
 	@mkdir -p $(dir $@)
-	$(LD) $(LDFLAGS) $^ $(LIBS) -o $@
+	$(LD) $(LDFLAGS) $(OBJS) $(LIBS) -o $@
 
 $(BUILD_DIR)/%.o: $(FRONTEND_DIR)/%.cpp
 	@mkdir -p $(dir $@)
