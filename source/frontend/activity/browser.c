@@ -151,7 +151,7 @@ static int refreshLayout()
 
     if (!browser_layout)
     {
-        browser_layout = NewLayout(TYPE_LAYOUT_ORIENTATION_VERTICAL, layout_w, layout_h);
+        browser_layout = NewLayout();
         if (!browser_layout)
             return -1;
         LayoutParamSetAutoFree(browser_layout, 0);
@@ -632,7 +632,7 @@ static void deleteGameCallback(GUI_Dialog *dialog)
 #endif
     GUI_CloseDialog(dialog->prev);
     AlertDialog_Dismiss(dialog);
-    refreshFileList(file_list);
+    refreshFileList();
     ListViewRefreshtList(broeser_listview);
     Browser_RequestRefreshPreview(0);
 }
