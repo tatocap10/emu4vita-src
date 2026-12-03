@@ -8,24 +8,35 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: vitasdk/vitasdk:latest
+    env:
+      VITASDK: /opt/vitasdk
     steps:
       - uses: actions/checkout@v4
 
-      - name: Configure git safe directory
-        run: git config --global --add safe.directory '*'
-
-      - name: Install zip
+      - name: Install dependencies
         run: |
-          apk add --no-cache zip || (apt-get update && apt-get install -y zip) || true
+          sudo apt-get update
+          sudo apt-get install -y make git zip curl bzip2
+
+      - name: Install VitaSDK (3.65-compatible)
+        run: |
+          set -euo pipefail
+          curl -L -o /tmp/vitasdk.tar.bz2 https://github.com/vitasdk/autobuilds/releases/download/master-linux-v2.443/vitasdk-x86_64-linux-gnu-2022-12-27_16-29-13.tar.bz2
+          sudo mkdir -p /opt/vitasdk
+          sudo tar -xjf /tmp/vitasdk.tar.bz2 -C /opt/vitasdk --strip-components=1
+          echo "/opt/vitasdk/bin" >> "$GITHUB_PATH"
 
       - name: Build SMAS
         run: |
+          export VITASDK=/opt/vitasdk
+          export PATH="$VITASDK/bin:$PATH"
           cd apps/smas
           make -j4
 
       - name: Build Yoshi Island
         run: |
+          export VITASDK=/opt/vitasdk
+          export PATH="$VITASDK/bin:$PATH"
           cd apps/yoshiisland
           make -j4
 
