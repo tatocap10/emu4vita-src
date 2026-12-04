@@ -8,43 +8,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      VITASDK: /opt/vitasdk
+    container: vitasdk/vitasdk:latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y make git zip curl bzip2
+      - name: Configure git safe directory
+        run: git config --global --add safe.directory '*'
 
-      - name: Install VitaSDK (3.65-compatible)
+      - name: Install zip
         run: |
-          set -euo pipefail
-          curl -L -o /tmp/vitasdk.tar.bz2 https://github.com/vitasdk/autobuilds/releases/download/master-linux-v2.443/vitasdk-x86_64-linux-gnu-2022-12-27_16-29-13.tar.bz2
-          sudo mkdir -p /opt/vitasdk
-          sudo tar -xjf /tmp/vitasdk.tar.bz2 -C /opt/vitasdk --strip-components=1
-          echo "/opt/vitasdk/bin" >> "$GITHUB_PATH"
-
-      - name: Install VitaSDK packages
-        run: |
-          set -euo pipefail
-          export VITASDK=/opt/vitasdk
-          export PATH="$VITASDK/bin:$PATH"
-          curl -L -o /tmp/speexdsp.tar.xz https://github.com/vitasdk/packages/releases/download/master/speexdsp.tar.xz
-          sudo tar -xJf /tmp/speexdsp.tar.xz -C "$VITASDK/arm-vita-eabi" --strip-components=1
+          apk add --no-cache zip || (apt-get update && apt-get install -y zip) || true
 
       - name: Build SMAS
         run: |
-          export VITASDK=/opt/vitasdk
-          export PATH="$VITASDK/bin:$PATH"
           cd apps/smas
           make -j4
 
       - name: Build Yoshi Island
         run: |
-          export VITASDK=/opt/vitasdk
-          export PATH="$VITASDK/bin:$PATH"
           cd apps/yoshiisland
           make -j4
 

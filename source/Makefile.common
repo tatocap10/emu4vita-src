@@ -11,7 +11,7 @@ APP_VER_STR      := $(APP_VER)
 PRIVATE_PKG_DIR            := $(APP_DIR)/pkg
 PUBLIC_PKG_DIR             := $(SOURCE_DIR)/pkgs/vita
 DEPS_DIR                   := $(SOURCE_DIR)/deps
-BUILD_DIR                  := $(SOURCE_DIR)/../build/$(CORE_FILE_NAME)
+BUILD_DIR                  := $(SOURCE_DIR)/../build/$(APP_DIR_NAME)
 RELEASES_DIR               := $(APP_DIR)/../../releases
 NIGHTLY_DIR                := $(APP_DIR)/../../nightly
 
